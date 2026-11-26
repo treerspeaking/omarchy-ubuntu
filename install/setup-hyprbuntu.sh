@@ -563,6 +563,7 @@ mkdir -p "$BUILD_DIR/wayland-protocols"
     ninja -C build
     sudo ninja -C build install
 )
+apt_install libcanberra-dev
 
 install_hyprwm_package hyprwayland-scanner "@stable" \
     libpugixml-dev
