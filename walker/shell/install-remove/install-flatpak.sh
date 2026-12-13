@@ -24,15 +24,15 @@ pkg_names=$(flatpak remote-ls --columns=name,description,ref,origin |
 
 if [[ -n $pkg_names ]]; then
     # flatpak install takes only one remote per call, so group the refs by origin
-    declare -A refs_by_remote
+    declare -A refs_by_origin
     while IFS=$'\t' read -r ref origin; do
-        refs_by_remote[$origin]+="$ref "
+        refs_by_origin[$origin]+="$ref "
     done <<<"$pkg_names"
 
-    for remote in "${!refs_by_remote[@]}"; do
+    for origin in "${!refs_by_origin[@]}"; do
         # split the space separated refs into an array so each ref is its own arg
-        read -ra refs <<<"${refs_by_remote[$remote]}"
-        flatpak install -y "$remote" "${refs[@]}"
+        read -ra refs <<<"${refs_by_origin[$origin]}"
+        flatpak install -y "$origin" "${refs[@]}"
     done
 fi
 
