@@ -7,6 +7,18 @@ SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 BACK="󰌍  Back"
 
+source "$SCRIPT_DIR/check_package_manager.sh"
+
+if [[ $PKG_MANAGER = "" ]]; then
+    exit 1
+elif [[ $PKG_MANAGER = "apt" ]]; then
+    INSTALL_STRING="  Install apt"
+    REMOVE_STRING="  Remove apt"
+elif [[ $PKG_MANAGER = "dnf" ]]; then
+    INSTALL_STRING="󰮤  Install dnf"
+    REMOVE_STRING="󰮤  Remove dnf"
+fi
+
 # ---------------------------------------------------------------- helpers ---
 
 # strip <pango markup> and any leading icon glyphs / whitespace from a label,
@@ -97,7 +109,7 @@ show_power() {
         "󰜉  Restart" \
         "󰐥  Shutdown" \
         "$BACK") in
-    Lock) hyprlock ;;
+    Lock) loginctl lock-session ;;
     Logout) hyprctl dispatch 'hl.dsp.exit()' ;;
     Suspend) systemctl suspend ;;
     Hibernate) systemctl hibernate ;;
@@ -110,11 +122,11 @@ show_power() {
 show_install() {
     case $(menu "Install" \
         "󰉉  Install all" \
-        "  Install apt" \
+        "$INSTALL_STRING" \
         "󰓜  Install Flatpak" \
         "$BACK") in
     "Install all") tui "$SCRIPT_DIR/install-remove/install.sh" ;;
-    "Install apt") tui "$SCRIPT_DIR/install-remove/install-apt.sh" ;;
+    "Install $PKG_MANAGER") tui "$SCRIPT_DIR/install-remove/install-$PKG_MANAGER.sh" ;;
     "Install Flatpak") tui "$SCRIPT_DIR/install-remove/install-flatpak.sh" ;;
     Back) show_main ;;
     esac
@@ -123,11 +135,11 @@ show_install() {
 show_remove() {
     case $(menu "Remove" \
         "󰭌  Remove all" \
-        "  Remove apt" \
+        "$REMOVE_STRING" \
         "󰓜  Remove Flatpak" \
         "$BACK") in
     "Remove all") tui "$SCRIPT_DIR/install-remove/remove.sh" ;;
-    "Remove apt") tui "$SCRIPT_DIR/install-remove/remove-apt.sh" ;;
+    "Remove $PKG_MANAGER") tui "$SCRIPT_DIR/install-remove/remove-$PKG_MANAGER.sh" ;;
     "Remove Flatpak") tui "$SCRIPT_DIR/install-remove/remove-flatpak.sh" ;;
     Back) show_main ;;
     esac
