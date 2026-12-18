@@ -13,7 +13,7 @@ fzf_args=(
     --accept-nth 2 # Only get the name field
     --tabstop 1
     --tiebreak "chunk,begin,length"
-    --preview 'dnf -q -C info {2}'
+    --preview 'dnf --cacheonly -q -C info {2}'
     --preview-window 'down:65%:wrap:hidden'
     --header $'alt-p: toggle description'
     --preview-label 'alt-j/k: description-down/up, alt-d/u: description-half-page-down/up'
