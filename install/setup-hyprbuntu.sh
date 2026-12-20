@@ -279,7 +279,7 @@ fi
 
 # ok no more questions
 
-mkdir -p $BUILD_DIR
+mkdir -p "$BUILD_DIR"
 XDG_CONFIG_HOME="$HOME/.config"
 SYSTEMD_USER_DIR="/usr/lib/systemd/user"
 HYPR_CONF_DIR="$XDG_CONFIG_HOME/hypr"
@@ -293,7 +293,6 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get update
 apt_install \
     build-essential \
     cmake \
-    cmake-extras \
     git \
     ninja-build \
     pkg-config \
@@ -358,7 +357,6 @@ echo "------------------------------------------------"
 apt_install \
     meson \
     ninja-build \
-    python3-setuptools \
     python3-xdg \
     scdoc
 
@@ -580,7 +578,8 @@ install_hyprwm_package hyprcursor "@stable" \
 
 install_hyprwm_package hyprgraphics "@stable" \
     libdrm-dev \
-    libgles2-mesa-dev \
+    libgif-dev \
+    libgles-dev \
     libheif-dev \
     libjpeg-dev \
     libjxl-dev \
@@ -592,34 +591,26 @@ install_hyprwm_package aquamarine "@stable" \
     libgbm-dev \
     libgles-dev \
     libinput-dev \
-    libseat-dev \
-    libwayland-dev \
-    wayland-protocols
+    libseat-dev
 
-install_hyprwm_package hyprwire "@stable" \
-    libabsl-dev
+install_hyprwm_package hyprwire "@stable"
 
 install_hyprwm_package hyprtoolkit "@stable" \
+    libabsl-dev \
     libiniparser-dev \
     libxkbcommon-dev
 
 install_hyprwm_package hyprland-guiutils "@stable"
 
 install_hyprwm_package hyprpolkitagent "@stable" \
-    libpolkit-agent-1-dev \
-    libpolkit-qt6-1-dev \
-    qml6-module-org-hyprland-style \
-    qml6-module-qtquick-controls \
-    qml6-module-qtquick-layouts \
-    qt6-base-dev \
-    qt6-declarative-dev
+    libsdbus-c++-dev
 
 XDG_RUNTIME_DIR="/run/user/$(id -u)" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus" systemctl --user enable hyprpolkitagent.service
 
 install_hyprwm_package xdg-desktop-portal-hyprland "@stable" \
     libpipewire-0.3-dev \
-    libspa-0.2-dev \
-    libsystemd-dev
+    libsdbus-c++-dev \
+    libspa-0.2-dev
 
 mkdir -p "$XDG_CONFIG_HOME/xdg-desktop-portal"
 if [ ! -f "$XDG_CONFIG_HOME/xdg-desktop-portal/portals.conf" ]; then
@@ -751,8 +742,7 @@ apt_install \
 
 if [[ $WAYBAR_SETUP == "true" ]]; then
     apt_install \
-        waybar \
-        wlogout
+        waybar
 
     WAYBAR_CONFIG_DIR="$XDG_CONFIG_HOME/waybar"
     mkdir -p "$WAYBAR_CONFIG_DIR"
