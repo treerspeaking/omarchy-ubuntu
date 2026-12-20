@@ -15,7 +15,6 @@ set -e
 # NVIDIA_SETUP=true|false - whether to set up nvidia proprietory drivers (ignored if no nvidia card is detected)
 # SWAYOSD_SETUP=true|false - whether to set up (minimal config) swayosd
 # THEME_PREF=dark|light|none - whether to set a default Adwaita theme
-# THUNAR_SETUP=true|false - whether to set up thunar
 # TUIGREET_SETUP=true|false - whether to set up tuigreet as the login manager
 # WALKER_SETUP=true|false - whether to build walker + elephant (app launcher)
 # WAYBAR_SETUP=true|false - whether to install (minimal config) waybar as the status bar
@@ -194,7 +193,6 @@ ask_yes_no "Would you like to install hyprlock" "HYPRLOCK_SETUP" "true"
 ask_yes_no "Would you like to install hypridle" "HYPRIDLE_SETUP" "true"
 ask_yes_no "Would you like to install hyprshot" "HYPRSHOT_SETUP" "true"
 ask_yes_no "Would you like to install swayosd (media keys/brightness)" "SWAYOSD_SETUP" "true"
-ask_yes_no "Would you like to install thunar (GUI file explorer)" "THUNAR_SETUP" "true"
 ask_yes_no "Would you like to install waybar (status bar)" "WAYBAR_SETUP" "true"
 ask_yes_no "Would you like to build walker + elephant (app launcher, replaces hyprlauncher as the SUPER+SPACE default)" "WALKER_SETUP" "false"
 
@@ -265,7 +263,6 @@ HYPRLOCK_SETUP="$HYPRLOCK_SETUP"
 HYPRIDLE_SETUP="$HYPRIDLE_SETUP"
 HYPRSHOT_SETUP="$HYPRSHOT_SETUP"
 SWAYOSD_SETUP="$SWAYOSD_SETUP"
-THUNAR_SETUP="$THUNAR_SETUP"
 WAYBAR_SETUP="$WAYBAR_SETUP"
 WALKER_SETUP="$WALKER_SETUP"
 TUIGREET_SETUP="$TUIGREET_SETUP"
@@ -814,9 +811,6 @@ if [ ${#UPGRADES[@]} -gt 0 ]; then
     echo
 fi
 cat <<EOF
-We installed thunar (file explorer) instead of hyprland's default (dolphin) because it requires a heap of bloaty kde components
-Once you start Hyprland, you will be greeted with the hyprland welcome app
-You need to select "thunar" when asked (or fix this later by swapping "dolphin" for "thunar" in "$HYPRLAND_CONF_FILE")
 If you prefer to swap out any components you can install replacements and re-configure "$HYPRLAND_CONF_FILE"
 If you want to set environmental variables see "$UWSM_ENV_FILE"
 If you are not using greetd / tuigreet from this script, I would highly recommend using a another uwsm based desktop manager.
@@ -836,11 +830,6 @@ fi
 if has_bluetooth; then
     cat <<'EOF'
 - bluetui (bluetooth)
-EOF
-fi
-if [[ $THUNAR_SETUP == "true" ]]; then
-    cat <<'EOF'
-- thunar (file explorer)
 EOF
 fi
 echo
