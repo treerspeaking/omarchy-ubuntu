@@ -327,7 +327,7 @@ fi
 UWSM_ENV_FILE="$UWSM_ENV_DIR/env"
 touch "$UWSM_ENV_FILE"
 envs=(
-    "export PATH=\"\${HOME}/.cargo/bin:\${PATH}\""
+    "export PATH=\"\${HOME}/.local/bin:\${HOME}/.cargo/bin:\${PATH}\""
     "export QT_AUTO_SCREEN_SCALE_FACTOR=1"
     "export QT_WAYLAND_DISABLE_WINDOWDECORATION=1"
     "export QT_QPA_PLATFORM=\"wayland;xcb\""
